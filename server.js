@@ -19,6 +19,8 @@ app.post('/api/claude', (req, res) => {
     return res.status(400).json({ error: 'API key requerida' });
   }
 
+  console.log('System prompt recibido:', system ? 'Sí (length: ' + system.length + ')' : 'No');
+
   const requestBody = JSON.stringify({
     model: model || 'claude-3-5-haiku-20241022',
     max_tokens: 500,
